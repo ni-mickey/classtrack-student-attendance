@@ -1,70 +1,64 @@
 # ClassTrack — Student Class Attendance Management System
 
-A browser-based Student Class Attendance Management System designed to support **universities, TVET colleges, technical training institutions and other higher-learning institutions** in managing student class attendance.
+ClassTrack is a browser-based attendance management application for universities, TVET colleges and other higher-learning institutions. It combines a responsive lecturer interface with Supabase authentication and cloud-backed attendance records.
 
-ClassTrack provides a digital approach to organizing student records, managing classes, recording attendance, monitoring attendance patterns and generating attendance reports. It aims to simplify attendance management for lecturers, instructors and educational institutions.
+## Core capabilities
 
-> **Project status:** Frontend/local-storage prototype. This repository preserves the original project interface and source files; it is not a production-ready institution-wide attendance service.
+- **Supabase authentication** for lecturer and student accounts.
+- **Role-based access** for administrators, lecturers and students.
+- **Class and roster management** with admission-number normalization.
+- **Attendance recording** for Present, Absent, Late and Excused statuses.
+- **QR attendance sessions** with time-limited student check-in.
+- **Automatic session finalization** through the Supabase expiry worker when its scheduled job is enabled.
+- **Lecturer teaching sign-ins** and session activity records.
+- **Institution-wide administrator audit views** with read-only access to attendance and teaching activity.
+- **Attendance reports**, searchable registers, CSV export and JSON backup/restore.
+- **Student identity linking** using verified email and admission-number matching.
+- **Responsive lecturer and student interfaces** for desktop and mobile.
 
-## Target Institutions
+## Roles and access
 
-ClassTrack is designed to be adaptable to different educational environments, including:
+| Role | Access |
+|---|---|
+| Administrator | Institution-wide audit and account administration; attendance and live lecturer activity are read-only. |
+| Lecturer | Manage owned classes, student rosters, attendance sessions and class reports. |
+| Student | Link a verified account to an existing roster record and check in through an active class QR session. |
 
-- Universities
-- TVET colleges
-- Technical and vocational training institutions
-- Other colleges and higher-learning institutions
-
-The system provides a centralized-style interface for managing classroom attendance activities, with the current version storing data locally in the browser.
-
-## Features
-
-- Lecturer registration and sign-in interface
-- Student and class management
-- Attendance marking: Present, Absent, Late and Excused
-- Attendance summaries and low-attendance alerts
-- Searchable reports and printable registers
-- CSV export
-- JSON backup and restore
-- QR-code session and student check-in interface
-- Responsive interface
+Administrator privileges are assigned through trusted database/service-role operations. Public sign-up does not grant administrator access.
 
 ## Technology
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Browser `localStorage` and `sessionStorage`
-- QRCode.js loaded from a CDN
+- HTML5, CSS3 and vanilla JavaScript
+- Supabase Auth
+- Supabase Postgres and Row Level Security
+- Supabase SQL functions and RPCs
+- Browser localStorage for local workspace/cache state
+- QRCode.js for QR rendering
 
-## Important Limitations
+## Data and deployment notes
 
-This version stores data in the browser on the current device. It does not use a central database, server-side authentication or cloud synchronisation.
+ClassTrack uses Supabase for authenticated accounts and shared class, student, attendance, session, sign-in and audit data. The browser also keeps local workspace state for interface continuity; local browser storage is not the authoritative shared database.
 
-- Browser storage is local to the device and browser.
-- Student check-in on another device will not automatically synchronise with a lecturer's browser.
-- PINs and access checks are handled client-side and are not secure authentication.
-- Browser storage can be cleared or modified.
-- Do not use this version to store real student records or deploy it for institution-wide attendance management.
+The Supabase migrations in supabase/migrations define the database objects, access policies, role checks, student identity linking and attendance finalization logic. Apply migrations in their intended order and verify the scheduled expiry worker in the Supabase project before relying on automatic session closure.
 
-A production version would need secure server-side authentication and authorisation, a shared database, validated QR sessions, backups, audit logging and privacy safeguards.
+The Supabase publishable key is used by the browser client. Never place a Supabase service-role key or other privileged credential in frontend code.
 
-## Future Development
+## Operational checks
 
-Potential improvements include:
+- Confirm all migrations have been applied to the intended Supabase project.
+- Verify Row Level Security and role-based access with separate administrator, lecturer and student accounts.
+- Confirm administrator accounts are provisioned through a trusted process.
+- Verify the expired-attendance worker is scheduled and that its execution is monitored.
+- Use fictional data for public demonstrations and protect real student information.
 
-- Integration with a secure cloud database.
-- Secure lecturer and administrator authentication.
-- Synchronised attendance records across multiple devices.
-- Institution-specific configuration for universities and TVET colleges.
-- Improved QR-code attendance verification.
-- Enhanced analytics and attendance reporting.
+## Supporting documentation
 
-## Portfolio Note
+- [Global administrator portal setup](supabase/GLOBAL_ADMIN_PORTAL_SETUP.md)
+- [Student identity and enrollment setup](supabase/STUDENT_IDENTITY_SETUP.md)
 
-The original `index.html`, `style.css` and `script.js` files are included without redesigning the interface. This README and `.gitignore` are added to make the project easier to understand and maintain on GitHub.
+## Project status
 
-Use fictional sample data in screenshots. If the project was made for or with another person or institution, obtain permission and agree on attribution before publishing it publicly.
+The repository contains the ClassTrack browser application, Supabase migrations and setup documentation. Production readiness depends on the target Supabase project's migration state, secrets, role provisioning and live access-policy tests.
 
 ## Author
 

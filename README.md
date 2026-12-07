@@ -37,12 +37,6 @@ The system provides a centralized-style interface for managing classroom attenda
 - Browser `localStorage` and `sessionStorage`
 - QRCode.js loaded from a CDN
 
-## Run Locally
-
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser, or use the Live Server extension in Visual Studio Code.
-3. The built-in demonstration administrator credentials are present in the client-side source. They are for local demonstration only, not secure authentication.
-
 ## Important Limitations
 
 This version stores data in the browser on the current device. It does not use a central database, server-side authentication or cloud synchronisation.
@@ -77,5 +71,3 @@ Use fictional sample data in screenshots. If the project was made for or with an
 Developed by Mickoryn
 
 © 2026 Mickoryn. All rights reserved.
-
-ClassTrack — Student Class Attendance Management System
